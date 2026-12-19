@@ -1,0 +1,9 @@
+workflows:
+  ios-teste:
+    name: Teste Inicial iOS
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Verificar arquivos
+        script: |
+          ls -la
+          echo "Codemagic conectado com sucesso!"
