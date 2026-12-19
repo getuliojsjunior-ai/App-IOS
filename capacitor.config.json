@@ -1,5 +1,12 @@
 {
   "appId": "br.com.terceiroesaparicio.ia",
   "appName": "TERCEIROES APARICIO",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://terceirinho.eeefmpaa.workers.dev",
+    "allowNavigation": [
+      "terceirinho.eeefmpaa.workers.dev",
+      "*.eeefmpaa.workers.dev"
+    ]
+  }
 }
