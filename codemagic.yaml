@@ -1,9 +1,28 @@
 workflows:
-  ios-teste:
-    name: Teste Inicial iOS
+  ios-capacitor-build:
+    name: Build iOS Capacitor
     instance_type: mac_mini_m2
+    environment:
+      vars:
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+      node: latest
+      xcode: latest
+      cocoapods: default
     scripts:
-      - name: Verificar arquivos
+      - name: Instalar dependencias e sincronizar Capacitor
         script: |
-          ls -la
-          echo "Codemagic conectado com sucesso!"
+          npm install
+          npx cap sync ios
+      - name: Instalar CocoaPods
+        script: |
+          cd ios/App && pod install
+      - name: Compilar projeto iOS
+        script: |
+          xcodebuild \
+            -workspace "$XCODE_WORKSPACE" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
