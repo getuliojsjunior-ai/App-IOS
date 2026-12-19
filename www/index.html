@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App iOS</title>
+</head>
+<body>
+  <h1>A ligar ao Worker...</h1>
+  <pre id="saida"></pre>
+
+  <script>
+    fetch("https://URL_DO_SEU_WORKER")
+      .then((res) => res.text())
+      .then((texto) => {
+        document.getElementById("saida").textContent = texto;
+      })
+      .catch((erro) => {
+        document.getElementById("saida").textContent = "Erro: " + erro;
+      });
+  </script>
+</body>
+</html>

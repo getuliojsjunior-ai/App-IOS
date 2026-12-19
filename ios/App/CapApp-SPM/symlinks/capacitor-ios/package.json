@@ -1,0 +1,33 @@
+{
+  "name": "@capacitor/ios",
+  "version": "9.2.0",
+  "description": "Capacitor: Cross-platform apps with JavaScript and the web",
+  "homepage": "https://capacitorjs.com",
+  "author": "Ionic Team <hi@ionic.io> (https://ionic.io)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionic-team/capacitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ionic-team/capacitor/issues"
+  },
+  "files": [
+    "Package.swift",
+    "Sources/",
+    "Capacitor.podspec",
+    "CapacitorCordova.podspec",
+    "scripts/pods_helpers.rb"
+  ],
+  "scripts": {
+    "verify": "npm run xc:build && npm run xc:test",
+    "xc:build": "cd .. && xcodebuild build -scheme Capacitor-Package -destination 'generic/platform=iOS Simulator'",
+    "xc:test": "cd .. && xcodebuild test -scheme Capacitor-Package -destination \"${IOS_TEST_DESTINATION:-platform=iOS Simulator,name=iPhone 17,OS=27.0}\" -collect-test-diagnostics never"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^9.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
