@@ -4,7 +4,6 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       vars:
-        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
       node: latest
       xcode: latest
@@ -14,15 +13,29 @@ workflows:
         script: |
           npm install
           npx cap sync ios
-      - name: Instalar CocoaPods
+      - name: Instalar CocoaPods (se houver Podfile)
         script: |
-          cd ios/App && pod install
+          if [ -f "ios/App/Podfile" ]; then
+            cd ios/App && pod install
+          else
+            echo "Nenhum Podfile encontrado em ios/App; pulando pod install."
+          fi
       - name: Compilar projeto iOS
         script: |
-          xcodebuild \
-            -workspace "$XCODE_WORKSPACE" \
-            -scheme "$XCODE_SCHEME" \
-            -configuration Release \
-            -derivedDataPath build/ios \
-            CODE_SIGNING_ALLOWED=NO \
-            build
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            xcodebuild \
+              -workspace "ios/App/App.xcworkspace" \
+              -scheme "$XCODE_SCHEME" \
+              -configuration Release \
+              -derivedDataPath build/ios \
+              CODE_SIGNING_ALLOWED=NO \
+              build
+          else
+            xcodebuild \
+              -project "ios/App/App.xcodeproj" \
+              -scheme "$XCODE_SCHEME" \
+              -configuration Release \
+              -derivedDataPath build/ios \
+              CODE_SIGNING_ALLOWED=NO \
+              build
+          fi
