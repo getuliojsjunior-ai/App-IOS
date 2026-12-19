@@ -1,23 +1,41 @@
-﻿<!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>App iOS</title>
-</head>
-<body>
-  <h1>A ligar ao Worker...</h1>
-  <pre id="saida"></pre>
-
-  <script>
-    fetch("https://terceirinho.eeefmpaa.workers.dev/")
-      .then((res) => res.text())
-      .then((texto) => {
-        document.getElementById("saida").textContent = texto;
-      })
-      .catch((erro) => {
-        document.getElementById("saida").textContent = "Erro: " + erro;
-      });
-  </script>
-</body>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Leãozinho dos Terceirões</title>
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #050811;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .box { padding: 24px; max-width: 320px; }
+      .dot {
+        width: 14px; height: 14px; border-radius: 999px;
+        background: #ffd84d; margin: 0 auto 14px;
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+      p { margin: 0; font-size: 15px; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="dot"></div>
+      <p>Abrindo o Leãozinho...</p>
+    </div>
+    <script>
+      window.location.replace("https://terceirinho.eeefmpaa.workers.dev/");
+    </script>
+  </body>
 </html>
