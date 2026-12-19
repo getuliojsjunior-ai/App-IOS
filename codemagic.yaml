@@ -1,41 +1,25 @@
 workflows:
-  ios-capacitor-build:
-    name: Build iOS Capacitor
+  ios-preview:
+    name: iOS Simulator Preview
+    max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
-      vars:
-        XCODE_SCHEME: "App"
       node: latest
       xcode: latest
-      cocoapods: default
     scripts:
-      - name: Instalar dependencias e sincronizar Capacitor
+      - name: Instalar dependências e sincronizar www com iOS
         script: |
           npm install
           npx cap sync ios
-      - name: Instalar CocoaPods (se houver Podfile)
+      - name: Compilar .app para o Simulador iOS
         script: |
-          if [ -f "ios/App/Podfile" ]; then
-            cd ios/App && pod install
-          else
-            echo "Nenhum Podfile encontrado em ios/App; pulando pod install."
-          fi
-      - name: Compilar projeto iOS
-        script: |
-          if [ -d "ios/App/App.xcworkspace" ]; then
-            xcodebuild \
-              -workspace "ios/App/App.xcworkspace" \
-              -scheme "$XCODE_SCHEME" \
-              -configuration Release \
-              -derivedDataPath build/ios \
-              CODE_SIGNING_ALLOWED=NO \
-              build
-          else
-            xcodebuild \
-              -project "ios/App/App.xcodeproj" \
-              -scheme "$XCODE_SCHEME" \
-              -configuration Release \
-              -derivedDataPath build/ios \
-              CODE_SIGNING_ALLOWED=NO \
-              build
-          fi
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    artifacts:
+      - build/ios/Build/Products/Release-iphonesimulator/*.app
